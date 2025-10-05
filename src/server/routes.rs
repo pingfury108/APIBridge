@@ -3,12 +3,14 @@ use reqwest::Client;
 use warp::Filter;
 
 /// 创建所有路由
-pub fn create_routes(config: Config) -> impl Filter<Extract = impl warp::Reply, Error = warp::Rejection> + Clone {
+pub fn create_routes(
+    config: Config,
+) -> impl Filter<Extract = impl warp::Reply, Error = warp::Rejection> + Clone {
     let client = Client::new();
     let config_filter = warp::any().map(move || config.clone());
     let client_filter = warp::any().map(move || client.clone());
 
-    // 聊天路由：POST /v1/messages -> 转换为目标服务的聊天端点
+    // 聊天路由：POST /v1/messages -> 转换为 /chat/completions
     let chat_route = warp::path!("v1" / "messages")
         .and(warp::post())
         .and(warp::body::json())
@@ -34,7 +36,8 @@ pub fn create_routes(config: Config) -> impl Filter<Extract = impl warp::Reply, 
         .and(client_filter)
         .and_then(
             |path, method, headers, body: warp::hyper::body::Bytes, config, client| async move {
-                handler::handle_proxy(path, method, headers, Some(body.to_vec()), config, client).await
+                handler::handle_proxy(path, method, headers, Some(body.to_vec()), config, client)
+                    .await
             },
         );
 
@@ -61,7 +64,5 @@ pub fn create_routes(config: Config) -> impl Filter<Extract = impl warp::Reply, 
     });
 
     // 组合路由
-    chat_route
-        .or(proxy_route)
-        .with(access_log)
+    chat_route.or(proxy_route).with(access_log)
 }

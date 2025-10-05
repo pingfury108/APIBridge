@@ -9,10 +9,6 @@ pub struct Cli {
     #[arg(long)]
     pub target_url: String,
 
-    /// Chat completions endpoint path (default: /chat/completions)
-    #[arg(long, default_value = "/chat/completions")]
-    pub chat_endpoint: String,
-
     /// Proxy server port
     #[arg(long, default_value = "8080")]
     pub port: u16,
@@ -25,7 +21,6 @@ pub struct Cli {
 #[derive(Debug, Clone)]
 pub struct Config {
     pub target_url: String,
-    pub chat_endpoint: String,
     pub port: u16,
     pub host: String,
 }
@@ -34,7 +29,6 @@ impl From<Cli> for Config {
     fn from(cli: Cli) -> Self {
         Self {
             target_url: cli.target_url,
-            chat_endpoint: cli.chat_endpoint,
             port: cli.port,
             host: cli.host,
         }
@@ -61,11 +55,6 @@ impl Config {
             .filter(|s| !s.is_empty())
             .unwrap_or(cli.host);
 
-        let chat_endpoint = env::var("CHAT_ENDPOINT")
-            .ok()
-            .filter(|s| !s.is_empty())
-            .unwrap_or(cli.chat_endpoint);
-
         // 验证配置
         if target_url.is_empty() {
             return Err(anyhow::anyhow!("TARGET_URL is required"));
@@ -73,10 +62,8 @@ impl Config {
 
         Ok(Self {
             target_url,
-            chat_endpoint,
             port,
             host,
         })
     }
-
 }

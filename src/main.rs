@@ -25,9 +25,7 @@ async fn main() -> anyhow::Result<()> {
 
     // 启动服务器
     let addr: std::net::SocketAddr = format!("{}:{}", config.host, config.port).parse()?;
-    warp::serve(routes)
-        .run(addr)
-        .await;
+    warp::serve(routes).run(addr).await;
 
     Ok(())
 }

@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct ClaudeRequest {
     pub model: String,
     pub max_tokens: u32,
@@ -9,7 +9,7 @@ pub struct ClaudeRequest {
     pub stream: Option<bool>,
 }
 
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Deserialize, Serialize)]
 pub struct ClaudeMessage {
     pub role: String,
     pub content: String,
@@ -39,4 +39,3 @@ pub struct ClaudeUsage {
     pub input_tokens: u32,
     pub output_tokens: u32,
 }
-
