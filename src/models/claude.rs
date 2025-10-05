@@ -10,9 +10,26 @@ pub struct ClaudeRequest {
 }
 
 #[derive(Debug, Deserialize, Serialize)]
+#[serde(untagged)]
+pub enum Content {
+    String(String),
+    Array(Vec<ContentBlock>),
+}
+
+#[derive(Debug, Deserialize, Serialize)]
+pub struct ContentBlock {
+    #[serde(rename = "type")]
+    pub type_: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Deserialize, Serialize)]
 pub struct ClaudeMessage {
     pub role: String,
-    pub content: String,
+    pub content: Content,
 }
 
 #[derive(Debug, Serialize)]

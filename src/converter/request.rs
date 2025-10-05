@@ -1,4 +1,4 @@
-use crate::models::{ClaudeMessage, ClaudeRequest, OpenAIMessage, OpenAIRequest};
+use crate::models::{ClaudeMessage, ClaudeRequest, Content, OpenAIMessage, OpenAIRequest};
 
 /// 将Claude格式请求转换为OpenAI格式
 pub fn convert_request(claude_req: ClaudeRequest) -> OpenAIRequest {
@@ -17,7 +17,28 @@ fn convert_messages(claude_messages: Vec<ClaudeMessage>) -> Vec<OpenAIMessage> {
         .into_iter()
         .map(|msg| OpenAIMessage {
             role: msg.role,
-            content: msg.content,
+            content: convert_content(msg.content),
         })
         .collect()
+}
+
+/// 转换Claude内容格式到OpenAI格式
+fn convert_content(content: Content) -> String {
+    match content {
+        Content::String(s) => s,
+        Content::Array(blocks) => {
+            // 提取所有文本内容块
+            blocks
+                .into_iter()
+                .filter_map(|block| {
+                    if block.type_ == "text" {
+                        block.text
+                    } else {
+                        None
+                    }
+                })
+                .collect::<Vec<_>>()
+                .join("")
+        }
+    }
 }
