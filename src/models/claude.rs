@@ -40,16 +40,3 @@ pub struct ClaudeUsage {
     pub output_tokens: u32,
 }
 
-#[derive(Debug, Serialize)]
-pub struct ClaudeError {
-    #[serde(rename = "type")]
-    pub r#type: String,
-    pub error: ClaudeErrorDetail,
-}
-
-#[derive(Debug, Serialize)]
-pub struct ClaudeErrorDetail {
-    #[serde(rename = "type")]
-    pub r#type: String,
-    pub message: String,
-}

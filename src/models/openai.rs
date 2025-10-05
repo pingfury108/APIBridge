@@ -33,18 +33,5 @@ pub struct OpenAIChoice {
 pub struct OpenAIUsage {
     pub prompt_tokens: u32,
     pub completion_tokens: u32,
-    pub total_tokens: u32,
 }
 
-#[derive(Debug, Deserialize)]
-pub struct OpenAIError {
-    pub error: OpenAIErrorDetail,
-}
-
-#[derive(Debug, Deserialize)]
-pub struct OpenAIErrorDetail {
-    pub message: String,
-    #[serde(rename = "type")]
-    pub r#type: String,
-    pub code: Option<String>,
-}
